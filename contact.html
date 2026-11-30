@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nous contacter - IMARAKE</title>
+  <link rel="stylesheet" href="whatsapp-button.css">
+  <style>
+    :root {
+      --primary: #d92d20;
+      --primary-dark: #b91c1c;
+      --orange: #f59e0b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --line: rgba(255, 255, 255, 0.18);
+      --danger: #ff8a80;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.36);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 82% 72%, rgba(217, 45, 32, 0.16), transparent 21rem),
+        linear-gradient(125deg, #101827 0%, #111827 58%, #171923 100%);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    .contact-container {
+      width: 100%;
+      max-width: 580px;
+      padding: 30px 28px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      background: rgba(27, 36, 53, 0.94);
+      box-shadow: var(--shadow);
+    }
+
+    .logo {
+      display: block;
+      max-width: 220px;
+      height: auto;
+      margin: 0 auto 26px;
+      filter: brightness(0) invert(1);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .intro {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .contact-email {
+      display: block;
+      margin-bottom: 20px;
+      color: #ff8a80;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #111827;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn, .back-link {
+      display: flex;
+      width: 100%;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #ef3d32, #d92d20);
+    }
+
+    .submit-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .back-link {
+      margin-top: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .back-link:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .status-message {
+      min-height: 22px;
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: none;
+      font-size: 0.92rem;
+    }
+
+    .status-message.visible { display: block; }
+    .status-message.info { background: #172a3d; color: #bfdbfe; border: 1px solid #315274; }
+    .status-message.error { background: #3b1718; color: var(--danger); border: 1px solid #7f3030; }
+    .status-message.success { background: #153329; color: #bbf7d0; border: 1px solid #28634b; }
+
+    @media (max-width: 480px) {
+      .contact-container { padding: 24px 18px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="contact-container">
+    <img class="logo" src="logo.png" alt="Logo IMARAKE">
+    <h1 class="visually-hidden">Formulaire IMARAKE</h1>
+    <p class="intro">Une question ou une suggestion ? Remplissez le formulaire pour préparer un e-mail. Votre application de messagerie s’ouvrira afin que vous puissiez le vérifier et l’envoyer.</p>
+    <a class="contact-email" href="mailto:imarakeproject@gmail.com">imarakeproject@gmail.com</a>
+
+    <form id="contactForm" novalidate>
+      <div class="form-group">
+        <label for="nom">Nom complet</label>
+        <input type="text" id="nom" name="nom" placeholder="Votre nom complet" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message (facultatif)</label>
+        <textarea id="message" name="message" placeholder="Votre message..."></textarea>
+      </div>
+
+      <button class="submit-btn" type="submit" disabled>Envoyer</button>
+      <div id="formStatus" class="status-message" aria-live="polite"></div>
+    </form>
+
+    <a class="back-link" href="index.html">Retour au menu principal</a>
+  </main>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const submitButton = form.querySelector(".submit-btn");
+    const messageBox = document.getElementById("formStatus");
+    const nomInput = document.getElementById("nom");
+    const emailInput = document.getElementById("email");
+
+    function showStatus(text, type) {
+      messageBox.textContent = text;
+      messageBox.className = `status-message visible ${type}`;
+    }
+
+    function validateForm() {
+      const nom = nomInput.value.trim();
+      const email = emailInput.value.trim();
+      const isValid = nom.length > 1 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      submitButton.disabled = !isValid;
+      return isValid;
+    }
+
+    [nomInput, emailInput].forEach((input) => {
+      input.addEventListener("input", () => {
+        if (messageBox.classList.contains("error")) {
+          messageBox.className = "status-message";
+        }
+        validateForm();
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!validateForm()) {
+        showStatus("Veuillez renseigner un nom valide et une adresse email correcte.", "error");
+        return;
+      }
+
+      const subject = encodeURIComponent("Message depuis le formulaire IMARAKE");
+      const body = encodeURIComponent([
+        `Nom complet : ${nomInput.value.trim()}`,
+        `Adresse e-mail : ${emailInput.value.trim()}`,
+        "",
+        "Message :",
+        document.getElementById("message").value.trim() || "(aucun message)"
+      ].join("\n"));
+
+      showStatus("Votre application de messagerie va s’ouvrir. Vérifiez le message puis cliquez sur « Envoyer ». Si rien ne s’ouvre, écrivez à imarakeproject@gmail.com.", "info");
+      window.location.href = `mailto:imarakeproject@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    validateForm();
+  </script>
+  <script src="whatsapp-button.js" defer></script>
+</body>
+</html>

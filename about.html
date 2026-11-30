@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos - IMARAKE</title>
+  <link rel="stylesheet" href="whatsapp-button.css">
+  <style>
+    :root {
+      --navy: #111827;
+      --navy-light: #1b2435;
+      --red: #d92d20;
+      --orange: #f59e0b;
+      --white: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(circle at 82% 72%, rgba(217, 45, 32, 0.16), transparent 21rem),
+        linear-gradient(125deg, #101827 0%, var(--navy) 58%, #171923 100%);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .topbar {
+      height: 92px;
+      display: flex;
+      align-items: center;
+      padding: 14px clamp(20px, 6vw, 96px);
+      background: var(--navy);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      margin-right: auto;
+    }
+
+    .brand img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+
+    .topnav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .topnav a {
+      padding: 10px 12px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .topnav a:hover,
+    .topnav a:focus-visible {
+      color: #fff;
+    }
+
+    .page-header {
+      min-height: 190px;
+      display: flex;
+      align-items: center;
+      padding: 30px clamp(20px, 7vw, 112px);
+      background:
+        radial-gradient(circle at 82% 72%, rgba(217, 45, 32, 0.16), transparent 21rem),
+        linear-gradient(125deg, #101827 0%, var(--navy) 58%, #171923 100%);
+      color: #fff;
+    }
+
+    .page-header h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 5rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .page-header span {
+      color: var(--orange);
+    }
+
+    .about-section {
+      display: grid;
+      grid-template-columns: minmax(230px, 0.72fr) minmax(0, 2fr);
+      align-items: stretch;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 58px clamp(20px, 5vw, 72px);
+    }
+
+    .about-label {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 280px;
+      padding: 34px;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.035) 50%, transparent 50%),
+        var(--navy);
+      background-size: 100% 8px;
+      color: #fff;
+    }
+
+    .about-label p {
+      margin: 0 0 12px;
+      color: var(--orange);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .about-label h2 {
+      margin: 0;
+      font-size: clamp(2rem, 3.5vw, 3.4rem);
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    .about-label span {
+      display: block;
+      max-width: 210px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .about-content {
+      display: grid;
+      align-content: center;
+      gap: 18px;
+      padding: 0 0 0 clamp(24px, 4vw, 52px);
+    }
+
+    .about-card {
+      padding: 24px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 4px solid var(--red);
+      border-radius: 4px 14px 14px 4px;
+      background: rgba(27, 36, 53, 0.94);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .about-card h3 {
+      margin: 0 0 10px;
+      color: var(--orange);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .about-card p,
+    .vision-block p,
+    .vision-block ul {
+      margin-top: 0;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.2vw, 1.12rem);
+      line-height: 1.75;
+      font-weight: 500;
+    }
+
+    .vision-section {
+      display: grid;
+      grid-template-columns: 2fr 0.75fr;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .vision-content {
+      max-width: 950px;
+      padding: 58px clamp(28px, 6vw, 78px);
+    }
+
+    .vision-banner {
+      min-height: 520px;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.035) 50%, transparent 50%),
+        var(--navy);
+      background-size: 100% 8px;
+    }
+
+    .vision-block {
+      display: grid;
+      grid-template-columns: 135px 1fr;
+      align-items: start;
+      margin-bottom: 36px;
+    }
+
+    .vision-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .vision-block h2 {
+      margin: 0;
+      color: var(--red);
+      font-size: clamp(1.15rem, 2vw, 1.75rem);
+      line-height: 1;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .vision-block ul {
+      margin-bottom: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .vision-block li {
+      margin-bottom: 4px;
+    }
+
+    .vision-block li::before {
+      content: "• ";
+    }
+
+    .back-link {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      margin: 38px clamp(20px, 7vw, 112px);
+      padding: 12px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      color: var(--white);
+      font-weight: 800;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        height: 78px;
+        padding: 10px 18px;
+      }
+
+      .brand img {
+        width: 58px;
+        height: 58px;
+      }
+
+      .topnav a:not(:first-child) {
+        display: none;
+      }
+
+      .page-header {
+        min-height: 140px;
+        padding: 28px 20px;
+      }
+
+      .about-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 34px 20px 42px;
+      }
+
+      .about-label {
+        min-height: 0;
+        padding: 26px;
+      }
+
+      .about-label h2 {
+        font-size: 2.2rem;
+      }
+
+      .about-label span {
+        max-width: 100%;
+        margin-top: 12px;
+      }
+
+      .about-content {
+        padding: 0;
+      }
+
+      .about-card {
+        padding: 22px;
+      }
+
+      .vision-content {
+        padding: 34px 20px 42px;
+      }
+
+      .vision-section {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .vision-banner {
+        min-height: 34px;
+        order: -1;
+      }
+
+      .vision-block {
+        grid-template-columns: 1fr;
+        margin-bottom: 30px;
+      }
+
+      .vision-block h2 {
+        writing-mode: horizontal-tb;
+        transform: none;
+        margin-bottom: 10px;
+      }
+
+      .about-card p,
+      .vision-block p,
+      .vision-block ul {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Accueil IMARAKE">
+      <img src="logo.png" alt="IMARAKE">
+    </a>
+    <nav class="topnav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="https://pay.fondeka.com/p/PQ7L6DYTB" target="_blank" rel="noopener noreferrer">Faire un don</a>
+      <a href="contact.html">Contacts</a>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <h1>IMARAKE, <span>c'est quoi ?</span></h1>
+  </section>
+
+  <main>
+    <section class="about-section" aria-labelledby="about-title">
+      <div class="about-label">
+        <p>IMARAKE</p>
+        <h2 id="about-title">À propos</h2>
+        <span>Valoriser, autonomiser et soutenir les femmes.</span>
+      </div>
+      <div class="about-content">
+        <article class="about-card">
+          <h3>Notre projet</h3>
+          <p>
+            IMARAKE est un projet de valorisation, d’autonomisation et de soutien des femmes
+            invisibles qui portent la société dans l’ombre. Grâce au storytelling visuel
+            (photo, vidéo, documentaire), à la formation ciblée et au micro-soutien financier,
+            le projet transforme des héroïnes silencieuses en actrices reconnues, inspirantes
+            et économiquement plus stables.
+          </p>
+        </article>
+        <article class="about-card">
+          <h3>À qui s’adresse le projet ?</h3>
+          <p>
+            IMARAKE s’adresse principalement aux femmes actives dans les secteurs informels,
+            aux jeunes filles à fort potentiel mais peu visibles, ainsi qu’aux mères seules,
+            aux veuves et aux femmes cheffes de famille. La plateforme relie visibilité,
+            renforcement des capacités et opportunités concrètes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="vision-section" id="vision" aria-label="Vision, mission et objectifs">
+      <div class="vision-content">
+        <article class="vision-block">
+          <h2>Vision</h2>
+          <p>
+            Devenir une plateforme de référence pour la valorisation et l’autonomisation des femmes
+            oubliées, en transformant chaque héroïne silencieuse en une figure inspirante et
+            économiquement stable.
+          </p>
+        </article>
+
+        <article class="vision-block">
+          <h2>Mission</h2>
+          <ul>
+            <li>Identifier, documenter et propulser les femmes issues des secteurs informels et marginalisées à travers :</li>
+            <li>Le storytelling médiatique (photo, vidéo, récits),</li>
+            <li>La formation technique et humaine,</li>
+            <li>Le soutien financier et le réseautage.</li>
+          </ul>
+        </article>
+
+        <article class="vision-block">
+          <h2>Objectifs</h2>
+          <ul>
+            <li>Renforcer la visibilité, l’autonomie et l’impact socio-économique des femmes invisibles au sein de leurs communautés.</li>
+            <li>Documenter et diffuser les histoires de femmes résilientes.</li>
+            <li>Offrir des opportunités concrètes de formation et de renforcement de capacités.</li>
+            <li>Soutenir financièrement des initiatives féminines à travers un fonds de micro-soutien.</li>
+            <li>Créer un réseau solidaire favorisant l’échange, la visibilité et la croissance.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="vision-banner" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <a class="back-link" href="index.html">Retour au menu principal</a>
+  <script src="whatsapp-button.js" defer></script>
+</body>
+</html>

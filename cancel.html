@@ -5,11 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Paiement annulé</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #f5f7fa; margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
-    .message-box { background: white; padding: 30px; border-radius: 14px; max-width: 500px; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
-    h1 { color: #2c3e50; margin-bottom: 12px; }
-    p { color: #555; line-height: 1.6; }
-    a { color: #007bff; text-decoration: none; }
+    :root { --navy: #111827; --navy-light: #1b2435; --red: #d92d20; --orange: #f59e0b; --white: #f8fafc; --muted: #cbd5e1; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at 82% 72%, rgba(217, 45, 32, 0.16), transparent 21rem), linear-gradient(125deg, #101827 0%, var(--navy) 58%, #171923 100%);
+      color: var(--white);
+      margin: 0;
+      padding: 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .message-box {
+      width: 100%;
+      max-width: 500px;
+      padding: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      background: rgba(27, 36, 53, 0.94);
+      text-align: center;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36);
+    }
+    h1 { color: var(--white); margin: 0 0 12px; }
+    p { color: var(--muted); line-height: 1.6; }
+    a { display: inline-block; padding: 11px 18px; border-radius: 999px; background: var(--red); color: var(--white); font-weight: 700; text-decoration: none; }
+    a:hover, a:focus-visible { background: var(--orange); color: var(--navy); }
   </style>
 </head>
 <body>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devenir ambassadeur - IMARAKE</title>
+  <style>
+    :root {
+      --navy: #111827;
+      --navy-light: #1b2435;
+      --red: #d92d20;
+      --red-soft: #b91c1c;
+      --orange: #f59e0b;
+      --white: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(circle at 82% 72%, rgba(217, 45, 32, 0.16), transparent 21rem),
+        linear-gradient(125deg, #101827 0%, var(--navy) 58%, #171923 100%);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .topbar {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      padding: 12px clamp(20px, 6vw, 96px);
+      background: var(--navy);
+    }
+
+    .brand img {
+      display: block;
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+
+    .topnav {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .topnav a {
+      padding: 10px 12px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .topnav a:hover,
+    .topnav a:focus-visible { color: #fff; }
+
+    .page-header {
+      padding: 42px clamp(20px, 7vw, 112px);
+      background:
+        radial-gradient(circle at 82% 72%, rgba(217, 45, 32, 0.16), transparent 21rem),
+        linear-gradient(125deg, #101827 0%, var(--navy) 58%, #171923 100%);
+      color: #fff;
+    }
+
+    .page-header p {
+      margin: 0 0 12px;
+      color: var(--orange);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .page-header h1 {
+      max-width: 900px;
+      margin: 0;
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 44px 0 70px;
+    }
+
+    .intro {
+      max-width: 700px;
+      margin: 0 auto 34px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step {
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 4px solid var(--red);
+      border-radius: 4px 14px 14px 4px;
+      background: rgba(27, 36, 53, 0.94);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .step-number {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--red);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+    }
+
+    .step h2 {
+      margin: 0 0 10px;
+      color: var(--orange);
+      font-size: 1.2rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .application-toggle,
+    .submit-button {
+      display: flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      margin: 30px auto 0;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .application-toggle:hover,
+    .submit-button:hover:not(:disabled) {     background: var(--red-soft); }
+
+    .application-toggle:focus-visible,
+    .submit-button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(245, 158, 11, 0.5);
+      outline-offset: 3px;
+    }
+
+    .application-form {
+      max-width: 720px;
+      margin: 42px auto 0;
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      background: rgba(27, 36, 53, 0.94);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .application-form[hidden] { display: none; }
+
+    .application-form h2 {
+      margin: 0 0 8px;
+      color: var(--white);
+      font-size: 1.6rem;
+    }
+
+    .form-intro {
+      margin: 0 0 24px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .form-group { margin: 0; }
+    .form-group.full-width { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--white);
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--orange);
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16);
+    }
+
+    .submit-button { width: 100%; }
+
+    .status-message {
+      display: none;
+      margin: 16px 0 0;
+      padding: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      border-radius: 10px;
+      background: #fff4e5;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .status-message.visible { display: block; }
+
+    .back-link {
+      display: block;
+      margin-top: 30px;
+      color: var(--navy);
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .topbar { min-height: 72px; padding: 8px 18px; }
+      .brand img { width: 56px; height: 56px; }
+      .topnav a { padding: 10px 8px; font-size: 0.68rem; }
+      .page-header { padding: 32px 20px; }
+      main { width: min(100% - 32px, 520px); padding-top: 32px; }
+      .steps, .form-grid { grid-template-columns: 1fr; }
+      .form-group.full-width { grid-column: auto; }
+      .application-form { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Accueil IMARAKE">
+      <img src="logo.png" alt="IMARAKE">
+    </a>
+    <nav class="topnav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="about.html">À propos</a>
+      <a href="contact.html">Contacts</a>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <p>Rejoignez le mouvement</p>
+    <h1>Devenir ambassadeur IMARAKE</h1>
+  </section>
+
+  <main>
+    <p class="intro">
+      Préparez votre candidature en suivant les étapes du formulaire : vos coordonnées,
+      votre localisation, votre apport, votre domaine d’intervention et vos motivations.
+    </p>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step-number">ÉTAPE 01</span>
+        <h2>Vos coordonnées</h2>
+        <p>Indiquez votre nom complet et votre adresse e-mail afin que l’équipe puisse vous contacter.</p>
+      </li>
+      <li class="step">
+        <span class="step-number">ÉTAPE 02</span>
+        <h2>Votre localisation</h2>
+        <p>Précisez le pays et la ville où vous souhaitez représenter IMARAKE.</p>
+      </li>
+      <li class="step">
+        <span class="step-number">ÉTAPE 03</span>
+        <h2>Votre apport</h2>
+        <p>Décrivez comment vous pensez pouvoir contribuer aux activités et à la mission de l’organisation.</p>
+      </li>
+      <li class="step">
+        <span class="step-number">ÉTAPE 04</span>
+        <h2>Votre domaine d’intervention</h2>
+        <p>Précisez le domaine dans lequel vous souhaitez vous impliquer auprès d’IMARAKE.</p>
+      </li>
+      <li class="step">
+        <span class="step-number">ÉTAPE 05</span>
+        <h2>Votre motivation</h2>
+        <p>Expliquez ce qui vous donne envie de devenir ambassadeur ou ambassadrice d’IMARAKE, puis envoyez votre candidature.</p>
+      </li>
+    </ol>
+
+    <button class="application-toggle" id="applicationToggle" type="button" aria-expanded="false" aria-controls="applicationForm">
+      Envoyer ma candidature
+    </button>
+
+    <form class="application-form" id="applicationForm" aria-labelledby="applicationTitle" hidden>
+      <h2 id="applicationTitle">Formulaire de candidature</h2>
+      <p class="form-intro">Renseignez ces informations pour présenter votre candidature à l’équipe IMARAKE.</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fullName">Nom complet</label>
+          <input id="fullName" name="nom" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Adresse e-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label for="country">Pays</label>
+          <input id="country" name="pays" autocomplete="country-name" required>
+        </div>
+        <div class="form-group">
+          <label for="city">Ville</label>
+          <input id="city" name="ville" autocomplete="address-level2" required>
+        </div>
+        <div class="form-group full-width">
+          <label for="contribution">Apport à l’organisation</label>
+          <textarea id="contribution" name="apport" required></textarea>
+        </div>
+        <div class="form-group full-width">
+          <label for="field">Domaine d’intervention</label>
+          <input id="field" name="domaine" required>
+        </div>
+        <div class="form-group full-width">
+          <label for="motivation">Motivation</label>
+          <textarea id="motivation" name="motivation" required></textarea>
+        </div>
+      </div>
+
+      <button class="submit-button" type="submit">Envoyer</button>
+      <p class="status-message" id="formStatus" aria-live="polite"></p>
+    </form>
+
+    <a class="back-link" href="index.html">Retour à l’accueil</a>
+  </main>
+
+  <script>
+    const applicationToggle = document.getElementById("applicationToggle");
+    const applicationForm = document.getElementById("applicationForm");
+    const formStatus = document.getElementById("formStatus");
+
+    applicationToggle.addEventListener("click", () => {
+      applicationForm.hidden = false;
+      applicationToggle.setAttribute("aria-expanded", "true");
+      applicationForm.scrollIntoView({ behavior: "smooth", block: "start" });
+      applicationForm.querySelector("input").focus({ preventScroll: true });
+    });
+
+    applicationForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(applicationForm);
+      const fields = [
+        ["Nom complet", formData.get("nom")],
+        ["Adresse e-mail", formData.get("email")],
+        ["Pays", formData.get("pays")],
+        ["Ville", formData.get("ville")],
+        ["Apport à l’organisation", formData.get("apport")],
+        ["Domaine d’intervention", formData.get("domaine")],
+        ["Motivation", formData.get("motivation")]
+      ];
+      const subject = encodeURIComponent("Candidature ambassadeur IMARAKE");
+      const body = encodeURIComponent(fields.map(([label, value]) => `${label} : ${value}`).join("\n\n"));
+
+      formStatus.textContent = "Votre application de messagerie va s’ouvrir. Vérifiez la candidature puis cliquez sur « Envoyer ». Si rien ne s’ouvre, écrivez à imarakeproject@gmail.com.";
+      formStatus.classList.add("visible");
+      window.location.href = `mailto:imarakeproject@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
