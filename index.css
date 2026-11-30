@@ -608,7 +608,7 @@ h1 {
 
   .hero-content {
     max-width: 100%;
-    padding: clamp(120px, 17svh, 160px) clamp(18px, 4vw, 32px) 28px;
+    padding: clamp(108px, 14svh, 132px) clamp(18px, 4vw, 32px) 28px;
     background: none;
   }
 
@@ -748,7 +748,7 @@ h1 {
 
 @media (max-width: 480px) {
   .hero-content {
-    padding-top: clamp(112px, 16svh, 140px);
+    padding-top: clamp(108px, 13svh, 116px);
     padding-bottom: 20px;
   }
 
